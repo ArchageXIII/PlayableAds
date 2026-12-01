@@ -6,6 +6,9 @@ A small Canvas 2D toolkit for authoring playable ads directly or with a coding a
 
 Source: [ArchageXIII/PlayableAds](https://github.com/ArchageXIII/PlayableAds). Clone the repository to author games locally; no npm package or hosted service is required. Coding agents that can edit files and run local commands can follow the included briefs and instructions, and developers can also edit the TypeScript directly. Point your agent to [AGENTS.md](AGENTS.md) and the [authoring guide](docs/authoring.md); automatic instruction discovery varies between agents.
 
+Making something for TROY? [Build and attach an ad](#attach-to-troy), or use
+[DesignedForTroy](https://github.com/ArchageXIII/DesignedForTroy) for a full game.
+
 ## Demo games
 
 Local previews at 360 × 640, captured at double resolution. Click an image to view it full size. These previews do not establish platform or device verification.
@@ -125,6 +128,43 @@ Do not pass `--os` to Google-only builds: choose the advertised app, OS and dest
 Reports now use **schema 2**. Rebuild older reports; old per-OS Google ZIPs are obsolete. A successful Google build removes only `dist/<game>/android/google/playable.zip` and `dist/<game>/ios/google/playable.zip`, refusing symlink traversal and retaining other files. Each report describes the latest selected build, not a merge with previous outputs. Unity-only or Google-only builds preserve other platform files, but those files are not current deliverables unless included in the latest report.
 
 Unity embeds the configured store URL and calls `mraid.open(url)`; changing it requires a rebuild. Google calls `ExitApi.exit()` without supplying a URL, so campaign routing is checked separately. Custom listings and in-app destinations require platform setup; Google deep links also require app support. Website destinations need a separately scoped campaign/export approach. Complete the brief's destination checklist and record actual CTA observations before release; these authoring questions add no config fields or build gates.
+
+## Attach to TROY
+
+Give your coding agent a brief using [AGENTS.md](AGENTS.md), or author the ad
+yourself with the [authoring guide](docs/authoring.md). After installing the
+toolkit dependencies, build a Google release and verify it:
+
+```powershell
+npm.cmd run build -- --game my-game --platform google --mode release
+npm.cmd run verify -- --game my-game
+```
+
+Use `npm` outside Windows. Attach `dist/my-game/google/playable.zip` unchanged:
+
+1. Open [TROY's creator workspace](https://playtroy.com/upload) with your existing
+   Google-backed TROY account and upload access.
+2. Select your full game, then choose the ZIP under **Google playable ad**.
+   You can also select it alongside a new game; attachment starts after that game
+   version is ready.
+3. Inspect the attachment status and findings. Correct source files, rebuild and
+   verify, then replace the ZIP. A rejected replacement preserves the previously
+   accepted ad. Interrupted transfers offer resume or cancel in the workspace.
+
+Both ZIP and expanded HTML must be at most 4,500,000 bytes. The toolkit provides
+the root `index.html`, embedded assets and required manifest. Rebuild old exports
+or hash failures; do not edit manifest hashes or repackage the ZIP manually.
+
+**Passed TROY technical checks** means technical acceptance of that attachment.
+It starts no campaign and does not establish Google approval. This Google profile
+targets App install campaigns; routing to TROY web games remains separate work.
+Follow the [platform checklist](docs/platform-checks.md) for campaign and
+destination verification.
+
+For agents inspecting the full game's source/version and account capabilities,
+see the [TROY Creator API and CLI](https://github.com/ArchageXIII/DesignedForTroy/blob/main/creator-api.md).
+It uses the same TROY account. CLI ad attachment and mutation commands are still
+in development; use the workspace workflow above until they are available.
 
 ## Verification status
 
